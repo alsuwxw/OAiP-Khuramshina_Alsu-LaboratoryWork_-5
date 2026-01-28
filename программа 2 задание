@@ -1,0 +1,53 @@
+using ConsoleApp9;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Введите x1: ");
+        double x1 = double.Parse(Console.ReadLine());
+        Console.Write("Введите y1: ");
+        double y1 = double.Parse(Console.ReadLine());
+        Console.Write("Введите z1: ");
+        double z1 = double.Parse(Console.ReadLine());
+
+        Console.Write("Введите x2: ");
+        double x2 = double.Parse(Console.ReadLine());
+        Console.Write("Введите y2: ");
+        double y2 = double.Parse(Console.ReadLine());
+        Console.Write("Введите z2: ");
+        double z2 = double.Parse(Console.ReadLine());
+
+        Console.Write("Введите скаляр: ");
+        double s = double.Parse(Console.ReadLine());
+
+        Vector3D v1 = new Vector3D(x1, y1, z1);
+        Vector3D v2 = new Vector3D(x2, y2, z2);
+
+        Vector3D sum = new Vector3D(v1.X + v2.X, v1.Y + v2.Y, v1.Z + v2.Z);
+        Console.WriteLine($"Сумма: ({sum.X}, {sum.Y}, {sum.Z})");
+
+        Vector3D diff = new Vector3D(v1.X - v2.X, v1.Y - v2.Y, v1.Z - v2.Z);
+        Console.WriteLine($"Разность: ({diff.X}, {diff.Y}, {diff.Z})");
+
+        double dot = v1.X * v2.X + v1.Y * v2.Y + v1.Z * v2.Z;
+        Console.WriteLine($"Скалярное произведение: {dot}");
+
+        Vector3D scaled1 = new Vector3D(v1.X * s, v1.Y * s, v1.Z * s);
+        Vector3D scaled2 = new Vector3D(v2.X * s, v2.Y * s, v2.Z * s);
+        Console.WriteLine($"v1 * {s}: ({scaled1.X}, {scaled1.Y}, {scaled1.Z})");
+        Console.WriteLine($"v2 * {s}: ({scaled2.X}, {scaled2.Y}, {scaled2.Z})");
+
+        bool equal = (v1.X == v2.X && v1.Y == v2.Y && v1.Z == v2.Z);
+        Console.WriteLine($"Векторы равны? {equal}");
+
+        double len1 = v1.Length();
+        double len2 = v2.Length();
+        Console.WriteLine($"Длина v1: {len1}");
+        Console.WriteLine($"Длина v2: {len2}");
+
+        string comp = len1 > len2 ? "v1 длиннее" :
+                     len1 < len2 ? "v2 длиннее" : "равны";
+        Console.WriteLine($"Сравнение длин: {comp}");
+    }
+}
