@@ -1,0 +1,11 @@
+using ConsoleApp9;
+
+class Program
+{
+    static void Main()
+    {
+        Salary s = new Salary();
+        s.Read();
+        s.Display();
+    }
+}
